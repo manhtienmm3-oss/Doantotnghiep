@@ -1,0 +1,12 @@
+.khung-dang-nhap {
+  background: #fff; width: 100%; max-width: 400px; padding: 30px;
+  border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--primary);
+}
+.khung-dang-nhap h2 { text-align: center; margin-bottom: 25px; font-size: 22px; color: #333; text-transform: uppercase; }
+.thong-bao-loi { background: #fee2e2; color: #d82d2d; padding: 10px; border-radius: 6px; margin-bottom: 15px; text-align: center; font-size: 14px; }
+.khung-dang-nhap input { width: 100%; padding: 12px 15px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+.btn-dang-nhap { width: 100%; padding: 12px; background: var(--primary); color: #333; border: none; border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.btn-dang-nhap:hover { background: var(--primary-hover); }
+.chuyen-trang { text-align: center; margin-top: 20px; font-size: 14px; color: #666; }
+.chuyen-trang span { color: var(--blue); cursor: pointer; font-weight: 600; }
+.chuyen-trang span:hover { text-decoration: underline; }

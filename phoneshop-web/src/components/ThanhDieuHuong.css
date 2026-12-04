@@ -1,0 +1,16 @@
+.header { background: var(--primary); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.header-inner { display: flex; justify-content: space-between; align-items: center; height: 64px; gap: 20px; }
+.logo { font-size: 26px; font-weight: 900; color: #fff; letter-spacing: -1px; font-style: italic; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+.search-bar { flex: 1; display: flex; background: #fff; border-radius: 4px; overflow: hidden; height: 40px; max-width: 500px; }
+.search-bar input { flex: 1; border: none; padding: 0 16px; font-size: 14px; }
+.search-bar .search-btn { background: #fff; border: none; padding: 0 16px; color: #333; }
+
+.nav-menu { display: flex; gap: 16px; font-size: 13px; font-weight: 700; color: #000; }
+.nav-menu a:hover { color: #fff; }
+
+.btn-cart { background: var(--red); color: #fff; width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; position: relative; }
+.cart-badge { position: absolute; top: -4px; right: -4px; background: #fff; color: var(--red); font-size: 11px; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+.khu-vuc-user { display: flex; align-items: center; margin-right: 15px; }
+.btn-login { color: #333; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid #333; padding: 6px 12px; border-radius: 4px; }
+.user-info { display: flex; flex-direction: column; font-size: 12px; color: #333; font-weight: 600; }
+.user-info button { background: none; border: none; color: var(--red); cursor: pointer; font-size: 12px; text-align: left; padding: 0; font-weight: bold; margin-top: 2px; }
