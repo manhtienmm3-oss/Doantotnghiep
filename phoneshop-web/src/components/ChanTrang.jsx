@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom';
-import './ChanTrang.css'; // Nhớ đổi tên file css cho khớp với tên file bạn đang dùng
+import './ChanTrang.css'; 
 
 export default function ChanTrang() {
-  // Không gọi Context hay Hook nào ở đây cả, chỉ hiển thị giao diện
+
   return (
     <footer className="chan-trang">
       <div className="container khung-chua">
         
-        {/* CỘT 1: HỆ THỐNG CỬA HÀNG */}
         <div className="cot-thong-tin">
           <h3>HỆ THỐNG CỬA HÀNG</h3>
           <ul className="danh-sach-dia-chi">
@@ -32,14 +31,9 @@ export default function ChanTrang() {
           </ul>
         </div>
 
-        {/* CỘT 2: THÔNG TIN TRẢ GÓP / BẢO HÀNH */}
         <div className="cot-thong-tin">
           <h3>THÔNG TIN TRẢ GÓP / BẢO HÀNH</h3>
           <ul className="danh-sach-dich-vu">
-            <li>
-              <div className="hop-bieu-tuong">💳</div>
-              <p>Mua trả góp online trả trước 0đ, 0% lãi suất bằng thẻ tín dụng</p>
-            </li>
             <li>
               <div className="hop-bieu-tuong">🏦</div>
               <p>Hướng dẫn trả góp tại cửa hàng (MB, FE, HD Bank...)</p>
@@ -51,7 +45,6 @@ export default function ChanTrang() {
           </ul>
         </div>
 
-        {/* CỘT 3: LIÊN KẾT */}
         <div className="cot-thong-tin">
           <h3>VỀ VIỆTPHONE</h3>
           <ul className="danh-sach-lien-ket">
@@ -62,7 +55,6 @@ export default function ChanTrang() {
           </ul>
         </div>
 
-        {/* CỘT 4: MẠNG XÃ HỘI */}
         <div className="cot-thong-tin">
           <h3>THEO DÕI CHÚNG TÔI</h3>
           <div className="mang-xa-hoi">

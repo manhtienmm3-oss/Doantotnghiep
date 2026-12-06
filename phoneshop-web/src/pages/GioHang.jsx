@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { QRCodeSVG } from 'qrcode.react'; // Thư viện tạo mã QR
+import { QRCodeSVG } from 'qrcode.react';
 import { API, dinhDangTien } from '../api';
 import { dungGioHang } from '../context/GioHangContext';
 import './GioHang.css';
@@ -12,7 +12,7 @@ export default function GioHang() {
   });
   
   const [thongBao, datThongBao] = useState('');
-  const [donHangThanhCong, datDonHangThanhCong] = useState(null); // Lưu thông tin đơn hàng để hiện QR
+  const [donHangThanhCong, datDonHangThanhCong] = useState(null); 
 
   const datHang = async (e) => {
     e.preventDefault();
@@ -34,21 +34,19 @@ export default function GioHang() {
         }))
       });
       
-      // Lưu thông tin đơn hàng để hiển thị Modal thanh toán
       datDonHangThanhCong({
         ma_don: kq.data.order_id,
         tong_tien: kq.data.total,
         phuong_thuc: thongTin.phuong_thuc_tt
       });
       
-      xoaTatCa(); // Xóa giỏ hàng
+      xoaTatCa();
       datThongTin({ ho_ten: '', so_dien_thoai: '', email: '', dia_chi: '', ghi_chu: '', phuong_thuc_tt: 'COD' }); // Reset form
     } catch (loi) {
       datThongBao('❌ Lỗi đặt hàng! Vui lòng thử lại.');
     }
   };
 
-  // Hàm đóng Modal
   const dongModal = () => datDonHangThanhCong(null);
 
   return (
@@ -59,7 +57,6 @@ export default function GioHang() {
       
       {gioHang.length > 0 && (
         <div className="gio-hang-layout">
-          {/* DANH SÁCH SẢN PHẨM */}
           <div className="danh-sach-gio-hang">
             {gioHang.map((sp) => (
               <div key={sp.ma_san_pham} className="dong-gio-hang">
@@ -79,7 +76,6 @@ export default function GioHang() {
             ))}
           </div>
 
-          {/* FORM THANH TOÁN */}
           <div className="form-thanh-toan">
             <h2>Thông tin thanh toán</h2>
             <form onSubmit={datHang}>
@@ -108,7 +104,6 @@ export default function GioHang() {
         </div>
       )}
 
-      {/* MODAL HIỆN MÃ QR SAU KHI ĐẶT HÀNG */}
       {donHangThanhCong && (
         <div className="modal-overlay">
           <div className="modal-content">
@@ -119,12 +114,12 @@ export default function GioHang() {
             {donHangThanhCong.phuong_thuc !== 'COD' ? (
               <div className="qr-box">
                 <p>Vui lòng quét mã QR dưới đây để thanh toán:</p>
-                {/* Nếu chọn BANK thì hiện QR chuyển khoản, MOMO thì hiện QR Momo */}
+
                 <div className="qr-image">
                   <QRCodeSVG 
                     value={donHangThanhCong.phuong_thuc === 'BANK' 
-                      ? `Vietcombank|0123456789|VIETPHONE ${donHangThanhCong.ma_don}|${donHangThanhCong.tong_tien}` // Chuỗi tạo QR Bank
-                      : `2|99|0123456789|VIETPHONE|0|0|${donHangThanhCong.tong_tien}|VIETPHONE ${donHangThanhCong.ma_don}` // Chuỗi tạo QR Momo
+                      ? `Vietcombank|0123456789|VIETPHONE ${donHangThanhCong.ma_don}|${donHangThanhCong.tong_tien}` 
+                      : `2|99|0123456789|VIETPHONE|0|0|${donHangThanhCong.tong_tien}|VIETPHONE ${donHangThanhCong.ma_don}` 
                     } 
                     size={200} 
                   />

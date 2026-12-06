@@ -7,7 +7,6 @@ export default function SoSanh() {
   const { danhSachMa, xoaTatCa, batTatSoSanh } = dungSoSanh();
   const [danhSachSanPham, datDanhSachSanPham] = useState([]);
 
-  // Tải thông tin chi tiết của các sản phẩm được chọn
   useEffect(() => {
     if (danhSachMa.length > 0) {
       Promise.all(
@@ -18,7 +17,6 @@ export default function SoSanh() {
     }
   }, [danhSachMa]);
 
-  // Nếu chưa chọn sản phẩm nào
   if (danhSachSanPham.length === 0) {
     return (
       <div className="container" style={{ padding: '60px 20px', textAlign: 'center', background: '#fff', marginTop: '20px', borderRadius: '8px' }}>
@@ -32,7 +30,6 @@ export default function SoSanh() {
     );
   }
 
-  // Danh sách các trường thông số để hiển thị
   const thongSoHienThi = [
     { key: 'gia', ten: 'Giá bán', isPrice: true },
     { key: 'man_hinh', ten: 'Màn hình' },
@@ -93,7 +90,6 @@ export default function SoSanh() {
                 ))}
               </tr>
             ))}
-            {/* Nút mua hàng */}
             <tr>
               <td style={{ padding: '20px', background: '#fff' }}></td>
               {danhSachSanPham.map((sp) => (

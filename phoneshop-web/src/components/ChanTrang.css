@@ -20,7 +20,6 @@
   text-transform: uppercase;
 }
 
-/* Cột 1: Hệ thống cửa hàng */
 .danh-sach-dia-chi {
   list-style: none;
 }
@@ -46,7 +45,6 @@
   text-decoration: none;
 }
 
-/* Cột 2: Trả góp / Bảo hành */
 .danh-sach-dich-vu {
   list-style: none;
 }
@@ -74,7 +72,6 @@
   flex: 1;
 }
 
-/* Cột 3: Link liên kết */
 .danh-sach-lien-ket {
   list-style: none;
 }
@@ -93,7 +90,6 @@
   padding-left: 5px;
 }
 
-/* Cột 4: Mạng xã hội */
 .mang-xa-hoi {
   display: flex;
   gap: 10px;
@@ -120,7 +116,7 @@
   background: #ff0000;
 }
 
-/* Thanh bản quyền dưới cùng */
+
 .thanh-ban-quyen {
   background: #f8fafc;
   text-align: center;
@@ -130,7 +126,7 @@
   border-top: 1px solid #eee;
 }
 
-/* Responsive cho màn hình nhỏ */
+
 @media (max-width: 992px) {
   .khung-chua {
     grid-template-columns: 1fr 1fr;

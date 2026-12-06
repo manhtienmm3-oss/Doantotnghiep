@@ -18,7 +18,7 @@ export default function DangNhapDangKy() {
     try {
       if (laDangNhap) {
         const kq = await dangNhap(form.email, form.mat_khau);
-        if (kq.thanh_cong) navigate('/'); // Đăng nhập xong về trang chủ
+        if (kq.thanh_cong) navigate('/'); 
         else datLoi(kq.loi);
       } else {
         const kq = await API.post('/dang-ky.php', form);

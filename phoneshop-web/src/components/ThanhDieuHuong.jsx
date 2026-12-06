@@ -38,7 +38,6 @@ export default function ThanhDieuHuong() {
           </button>
         </form>
 
-        {/* Đã thêm đường dẫn cho SO SÁNH */}
         <nav className="nav-menu">
           <NavLink to="/">TRANG CHỦ</NavLink>
           <NavLink to="/dien-thoai">ĐIỆN THOẠI</NavLink>

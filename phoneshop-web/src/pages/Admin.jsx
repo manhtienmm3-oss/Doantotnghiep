@@ -11,11 +11,9 @@ export default function Admin() {
   const [sanPham, datSanPham] = useState([]);
   const [khachHang, datKhachHang] = useState([]);
   const [nhanVien, datNhanVien] = useState([]);
-  
-  // State quản lý Modal
+
   const [modal, datModal] = useState(null);
 
-  // Tải dữ liệu
   const taiDuLieu = () => {
     API.get('/admin_api.php?action=tong_quan').then(r => datData(r.data)).catch(e => console.log(e));
     API.get('/admin_api.php?action=bieu_do_doanh_thu').then(r => datBieuDo(r.data)).catch(e => console.log(e));
@@ -28,7 +26,6 @@ export default function Admin() {
     taiDuLieu();
   }, []);
 
-  // Cập nhật trạng thái kho nhanh
   const capNhatKho = async (ma_sp, so_luong_moi, trang_thai_moi) => {
     await API.post('/admin_api.php?action=cap_nhat_kho', {
       ma_san_pham: ma_sp, so_luong_ton: so_luong_moi, trang_thai: trang_thai_moi
@@ -36,7 +33,6 @@ export default function Admin() {
     taiDuLieu();
   };
 
-  // Lưu sản phẩm (Thêm mới hoặc Cập nhật)
   const luuSanPham = async (e) => {
     e.preventDefault();
     const form = new FormData(e.target);
@@ -49,8 +45,8 @@ export default function Admin() {
     }
     
     alert('Lưu thành công!');
-    datModal(null); // Đóng modal
-    taiDuLieu(); // Tải lại dữ liệu
+    datModal(null);
+    taiDuLieu(); 
   };
 
   return (
@@ -67,7 +63,6 @@ export default function Admin() {
       </div>
 
       <div className="admin-content">
-        {/* TAB 1: TỔNG QUAN */}
         {tab === 'tong-quan' && (
           <div>
             <h1>Tổng quan cửa hàng</h1>
@@ -107,7 +102,6 @@ export default function Admin() {
           </div>
         )}
 
-        {/* TAB 2: QUẢN LÝ KHO */}
         {tab === 'kho' && (
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
@@ -160,7 +154,6 @@ export default function Admin() {
           </div>
         )}
 
-        {/* TAB 3: KHÁCH HÀNG */}
         {tab === 'khach' && (
           <div>
             <h1>Thông tin Khách hàng</h1>
@@ -180,7 +173,6 @@ export default function Admin() {
           </div>
         )}
 
-        {/* TAB 4: NHÂN VIÊN */}
         {tab === 'nhanvien' && (
           <div>
             <h1>Quản lý Nhân viên</h1>
@@ -203,7 +195,6 @@ export default function Admin() {
         )}
       </div>
 
-      {/* MODAL THÊM / SỬA SẢN PHẨM */}
       {modal && (
         <div className="modal-overlay" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
           <div style={{ background: '#fff', padding: '30px', borderRadius: '12px', width: '500px', maxHeight: '90vh', overflowY: 'auto' }}>

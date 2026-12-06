@@ -12,7 +12,6 @@ export default function ChiTietSanPham() {
   const { themVaoGio } = dungGioHang();
   const { danhSachMa, batTatSoSanh } = dungSoSanh();
 
-  // Kiểm tra xem sản phẩm này đã được chọn so sánh chưa
   const dangSoSanh = sanPham ? danhSachMa.includes(sanPham.ma_san_pham) : false;
 
   useEffect(() => {
@@ -23,14 +22,12 @@ export default function ChiTietSanPham() {
 
   if (!sanPham) return <div className="container" style={{ padding: '40px', textAlign: 'center' }}>Đang tải thông tin sản phẩm...</div>;
 
-  // Hàm xử lý khi bấm nút Thêm vào giỏ
   const xuLyThemVaoGio = () => {
     themVaoGio(sanPham);
     datThongBao('Đã thêm vào giỏ hàng!');
-    setTimeout(() => datThongBao(''), 3000); // Tự ẩn thông báo sau 3s
+    setTimeout(() => datThongBao(''), 3000); 
   };
 
-  // Hàm xử lý khi bấm nút So sánh
   const xuLySoSanh = () => {
     batTatSoSanh(sanPham.ma_san_pham);
     if (!dangSoSanh) {
@@ -44,14 +41,12 @@ export default function ChiTietSanPham() {
   return (
     <div className="container" style={{ padding: '40px 15px', display: 'flex', gap: '40px', flexWrap: 'wrap', background: '#fff', marginTop: '20px', borderRadius: '8px' }}>
       
-      {/* CỘT TRÁI: ẢNH SẢN PHẨM */}
       <div style={{ flex: 1, minWidth: '300px', maxWidth: '500px' }}>
         <div style={{ border: '1px solid #eee', borderRadius: '8px', padding: '20px' }}>
           <img src={sanPham.hinh_anh} alt={sanPham.ten_san_pham} style={{ width: '100%', objectFit: 'contain' }} />
         </div>
       </div>
 
-      {/* CỘT PHẢI: THÔNG TIN & NÚT BẤM */}
       <div style={{ flex: 1, minWidth: '300px' }}>
         <h1 style={{ fontSize: '28px', fontWeight: '700', marginBottom: '10px', color: '#333' }}>
           {sanPham.ten_san_pham}
@@ -70,7 +65,6 @@ export default function ChiTietSanPham() {
 
         <p style={{ color: '#666', lineHeight: '1.6', marginBottom: '25px' }}>{sanPham.mo_ta}</p>
         
-        {/* 2 NÚT BẤM ĐƯỢC THIẾT KẾ LẠI ĐẸP MẮT */}
         <div style={{ display: 'flex', gap: '15px', marginBottom: '15px' }}>
           <button 
             onClick={xuLyThemVaoGio} 
@@ -88,11 +82,9 @@ export default function ChiTietSanPham() {
             {dangSoSanh ? 'Đã chọn so sánh' : 'So sánh'}
           </button>
         </div>
-        
-        {/* Thông báo nhỏ khi bấm nút */}
+
         {thongBao && <div style={{ color: 'var(--red)', fontWeight: '600', fontSize: '14px', marginBottom: '15px' }}>{thongBao}</div>}
 
-        {/* BẢNG THÔNG SỐ KỸ THUẬT */}
         <h3 style={{ fontSize: '18px', fontWeight: '700', marginTop: '30px', marginBottom: '15px', color: '#333' }}>Thông số kỹ thuật</h3>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '15px' }}>
           <tbody>

@@ -30,18 +30,17 @@ export default function TrangChu() {
 
   return (
     <div className="trang-chu">
-      {/* BANNER KHUYẾN MÃI */}
       <section className="hero container">
         <div className="banner-chinh">
           <img 
-            src="https://cdn.tgdd.vn/2023/11/banner/Web-1200x400-1.jpg" 
+            src="banner.jpg" 
             alt="Khuyến mãi" 
-            onError={(e) => {
-              e.target.src = 'https://cdn.tgdd.vn/Products/Images/42/329142/iphone-16-pro-max-titan-tu-nhien-600x600.jpg'; 
+            onError={(e) => {banner.jpg
+              e.target.src = ''; 
               e.target.style.objectFit = 'contain'; 
               e.target.style.background = '#fff'; 
               e.target.style.padding = '20px';
-            }} 
+            }}
           />
         </div>
         <div className="banner-phu">
@@ -50,13 +49,12 @@ export default function TrangChu() {
             <a href="#">Xem tất cả &gt;</a>
           </div>
           <div className="tin-tuc-item">
-            <img src="https://via.placeholder.com/80x50?text=BH" alt="Bảo hành" />
+            <img src="fold6.jpg" alt="Bảo hành" />
             <p>Chính sách bảo hành 8 đổi 1 sản phẩm tại shop</p>
           </div>
         </div>
       </section>
 
-      {/* CÁC Ô CAM KẾT MÀU VÀNG */}
       <section className="container cam-ket">
         <div className="cam-ket-box">
           <h3>100 nghìn</h3>
@@ -72,7 +70,6 @@ export default function TrangChu() {
         </div>
       </section>
 
-      {/* DANH SÁCH SẢN PHẨM */}
       <section className="danh-muc container">
         <div className="danh-muc-header">
           <div>
@@ -80,7 +77,7 @@ export default function TrangChu() {
             {tuKhoa ? (
               <p>Kết quả tìm kiếm cho: <b>"{tuKhoa}"</b> ({duLieu.tong_san_pham} sản phẩm)</p>
             ) : (
-              <p>Hiển thị <b>{duLieu.tong_san_pham}</b> sản phẩm phù hợp với tiêu chí lọc.</p>
+              <p>Hiển thị <b>{duLieu.tong_san_pham}</b> sản phẩm phù hợp với tiêu chí.</p>
             )}
           </div>
           <div className="sap-xep">
@@ -104,7 +101,7 @@ export default function TrangChu() {
                   <img 
                     src={sp.hinh_anh} 
                     alt={sp.ten_san_pham} 
-                    onError={(e) => { e.target.src = 'https://cdn-icons-png.flaticon.com/512/15/15874.png'; }}
+                    onError={(e) => { e.target.src = ''; }}
                   />
                 </Link>
                 
@@ -120,9 +117,11 @@ export default function TrangChu() {
                   </div>
                 </div>
 
-                <div className="card-actions">
+                <div style={{ width: '100%', marginTop: 'auto' }}>
                   {sp.so_luong_ton <= 0 ? (
-                    <button style={{ width: '100%', padding: '10px', background: '#e2e8f0', color: '#64748b', border: 'none', borderRadius: '4px', fontWeight: '700', cursor: 'not-allowed' }} disabled>
+                    <button 
+                      style={{ width: '100%', padding: '10px', background: '#e2e8f0', color: '#64748b', border: 'none', borderRadius: '4px', fontWeight: '700', cursor: 'not-allowed' }} disabled
+                    >
                       HẾT HÀNG
                     </button>
                   ) : (
