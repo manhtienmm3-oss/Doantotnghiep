@@ -1,0 +1,45 @@
+.gio-hang-container { padding: 40px 15px; margin-top: 20px; }
+.gio-hang-container h1 { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
+
+.gio-hang-layout { display: flex; gap: 30px; align-items: flex-start; }
+.danh-sach-gio-hang { flex: 2; background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.form-thanh-toan { flex: 1; background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 90px; }
+
+/* Danh sách sản phẩm trong giỏ */
+.dong-gio-hang { display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #eee; padding: 15px 0; }
+.dong-gio-hang:last-child { border-bottom: none; }
+.dong-gio-hang img { width: 80px; height: 80px; object-fit: contain; border: 1px solid #f1f5f9; border-radius: 6px; }
+.thong-tin-sp { flex: 1; }
+.thong-tin-sp h3 { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+.thong-tin-sp .gia { color: var(--red); font-weight: 700; font-size: 14px; }
+.so-luong { display: flex; align-items: center; border: 1px solid #ddd; border-radius: 4px; }
+.so-luong button { width: 30px; height: 30px; border: none; background: #f8fafc; cursor: pointer; font-size: 16px; }
+.so-luong input { width: 40px; text-align: center; border: none; outline: none; font-weight: 600; }
+.thanh-tien { font-weight: 700; color: var(--red); width: 100px; text-align: right; }
+.btn-xoa { background: none; border: none; color: #999; cursor: pointer; font-size: 13px; text-decoration: underline; }
+.btn-xoa:hover { color: red; }
+
+/* Form thanh toán */
+.form-thanh-toan h2 { font-size: 18px; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.form-thanh-toan input, .form-thanh-toan textarea { width: 100%; padding: 10px 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: inherit; font-size: 14px; }
+.form-thanh-toan h3 { font-size: 15px; margin: 15px 0 10px; }
+.phuong-thuc-tt { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.phuong-thuc-tt label { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+.tong-tien-box { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #ddd; padding-top: 15px; margin-bottom: 15px; font-size: 16px; font-weight: 600; }
+.tong-tien-box .so-tien { font-size: 22px; color: var(--red); font-weight: 800; }
+.btn-dat-hang { width: 100%; padding: 14px; background: var(--primary); color: #333; border: none; border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.btn-dat-hang:hover { background: var(--primary-hover); }
+
+/* MODAL THANH TOÁN (QR CODE) */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 999; }
+.modal-content { background: #fff; padding: 30px; border-radius: 12px; text-align: center; max-width: 400px; width: 90%; animation: hienRa 0.3s ease; }
+@keyframes hienRa { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-content h2 { color: #15803d; font-size: 22px; margin-bottom: 10px; }
+.modal-content p { font-size: 15px; margin-bottom: 8px; color: #555; }
+.qr-box { margin: 20px 0; padding: 15px; border: 1px solid #eee; border-radius: 8px; background: #f8fafc; }
+.qr-image { margin: 15px 0; display: flex; justify-content: center; }
+.thong-tin-ck { font-size: 14px; text-align: left; background: #fff; padding: 10px; border-radius: 6px; border: 1px dashed #ccc; }
+.thong-tin-ck p { margin-bottom: 5px; }
+.thong-bao-cod { background: #f0fdf4; color: #15803d; padding: 15px; border-radius: 6px; border: 1px solid #4ade80; margin: 20px 0; font-weight: 500; }
+.btn-dong-modal { width: 100%; padding: 12px; background: var(--primary); color: #333; border: none; border-radius: 6px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 10px; }
+.btn-dong-modal:hover { background: var(--primary-hover); }

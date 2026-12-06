@@ -1,0 +1,143 @@
+.chan-trang {
+  background: #fff;
+  border-top: 4px solid var(--primary);
+  margin-top: 50px;
+  padding-top: 40px;
+}
+
+.khung-chua {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 1fr 1fr;
+  gap: 30px;
+  padding-bottom: 40px;
+}
+
+.cot-thong-tin h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+/* Cột 1: Hệ thống cửa hàng */
+.danh-sach-dia-chi {
+  list-style: none;
+}
+.danh-sach-dia-chi li {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.bieu-tuong-gim {
+  color: var(--red);
+  font-size: 18px;
+}
+.bieu-tuong-dien-thoai {
+  color: var(--blue);
+  font-size: 18px;
+}
+.so-hotline {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Cột 2: Trả góp / Bảo hành */
+.danh-sach-dich-vu {
+  list-style: none;
+}
+.danh-sach-dich-vu li {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.hop-bieu-tuong {
+  width: 50px;
+  height: 40px;
+  background: #f0f4ff;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.danh-sach-dich-vu p {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  flex: 1;
+}
+
+/* Cột 3: Link liên kết */
+.danh-sach-lien-ket {
+  list-style: none;
+}
+.danh-sach-lien-ket li {
+  margin-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 10px;
+}
+.danh-sach-lien-ket a {
+  color: #333;
+  font-size: 14px;
+  transition: 0.2s;
+}
+.danh-sach-lien-ket a:hover {
+  color: var(--blue);
+  padding-left: 5px;
+}
+
+/* Cột 4: Mạng xã hội */
+.mang-xa-hoi {
+  display: flex;
+  gap: 10px;
+}
+.mang-xa-hoi a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+  text-decoration: none;
+}
+.mang-xa-hoi .facebook {
+  background: #1877f2;
+}
+.mang-xa-hoi .email {
+  background: #333;
+}
+.mang-xa-hoi .youtube {
+  background: #ff0000;
+}
+
+/* Thanh bản quyền dưới cùng */
+.thanh-ban-quyen {
+  background: #f8fafc;
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+  color: #666;
+  border-top: 1px solid #eee;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 992px) {
+  .khung-chua {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 768px) {
+  .khung-chua {
+    grid-template-columns: 1fr;
+  }
+}
