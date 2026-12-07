@@ -43,6 +43,7 @@ export default function ThanhDieuHuong() {
           <NavLink to="/dien-thoai">ĐIỆN THOẠI</NavLink>
           <NavLink to="/so-sanh">SO SÁNH</NavLink>
           <NavLink to="/bao-hanh">BẢO HÀNH</NavLink>
+          <NavLink to="/trang-thai-don-hang">TRẠNG THÁI</NavLink>
         </nav>
         <div className="khu-vuc-user">
   {nguoiDung ? (

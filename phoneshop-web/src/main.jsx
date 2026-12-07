@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { NhaCungCapGioHang } from './context/GioHangContext';
 import { NhaCungCapSoSanh } from './context/SoSanhContext';
-import { NhaCungCapNguoiDung } from './context/NguoiDungContext'; // Import này bạn đã có
+import { NhaCungCapNguoiDung } from './context/NguoiDungContext'; 
 import ThanhDieuHuong from './components/ThanhDieuHuong';
 import ChanTrang from './components/ChanTrang';
 import TrangChu from './pages/TrangChu';
@@ -15,6 +15,7 @@ import QuanLyDonHang from './pages/QuanLyDonHang';
 import Admin from './pages/Admin';
 import DienThoai from './pages/DienThoai';
 import DangNhapDangKy from './pages/DangNhapDangKy';
+import TrangThaiDonHang from './pages/TrangThaiDonHang';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -32,6 +33,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="/bao-hanh" element={<BaoHanh />} />
             <Route path="/so-sanh" element={<SoSanh />} />
             <Route path="/quan-ly-don-hang" element={<QuanLyDonHang />} />
+            <Route path="/trang-thai-don-hang" element={<TrangThaiDonHang />} />
             <Route path="/admin" element={<Admin />} />
           </Routes>
           <ChanTrang />

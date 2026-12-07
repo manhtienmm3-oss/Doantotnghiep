@@ -21,6 +21,31 @@ if ($method === 'POST') {
 }
 
 if ($method === 'GET') {
+
+if ($method === 'GET' && isset($_GET['so_dien_thoai'])) {
+    $sdt = $_GET['so_dien_thoai'];
+    $stmt = $pdo->prepare("SELECT * FROM don_hang WHERE so_dien_thoai = ? ORDER BY ngay_tao DESC");
+    $stmt->execute([$sdt]);
+    $donHang = $stmt->fetchAll();
+
+    foreach ($donHang as &$don) {
+        $stmt2 = $pdo->prepare("SELECT * FROM chi_tiet_don_hang WHERE ma_don_hang = ?");
+        $stmt2->execute([$don['ma_don_hang']]);
+        $don['chi_tiet'] = $stmt2->fetchAll();
+    }
+    json($donHang);
+}
     json($pdo->query("SELECT * FROM don_hang ORDER BY ngay_tao DESC")->fetchAll());
+}
+if ($method === 'GET' && isset($_GET['admin']) && $_GET['admin'] == 'true') {
+    $sql = "SELECT * FROM don_hang ORDER BY ngay_tao DESC";
+    $donHang = $pdo->query($sql)->fetchAll();
+    
+    foreach ($donHang as &$don) {
+        $stmt = $pdo->prepare("SELECT * FROM chi_tiet_don_hang WHERE ma_don_hang = ?");
+        $stmt->execute([$don['ma_don_hang']]);
+        $don['chi_tiet'] = $stmt->fetchAll();
+    }
+    json($donHang);
 }
 ?>

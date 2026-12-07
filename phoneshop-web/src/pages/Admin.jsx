@@ -11,7 +11,6 @@ export default function Admin() {
   const [sanPham, datSanPham] = useState([]);
   const [khachHang, datKhachHang] = useState([]);
   const [nhanVien, datNhanVien] = useState([]);
-
   const [modal, datModal] = useState(null);
 
   const taiDuLieu = () => {
@@ -46,7 +45,7 @@ export default function Admin() {
     
     alert('Lưu thành công!');
     datModal(null);
-    taiDuLieu(); 
+    taiDuLieu();
   };
 
   return (
@@ -60,6 +59,10 @@ export default function Admin() {
           <li className={tab === 'khach' ? 'active' : ''} onClick={() => datTab('khach')}>👥 Khách hàng</li>
           <li className={tab === 'nhanvien' ? 'active' : ''} onClick={() => datTab('nhanvien')}>🧑‍💼 Nhân viên</li>
         </ul>
+        
+        <Link to="/quan-ly-don-hang" style={{ display: 'block', marginTop: '30px', padding: '12px', background: '#2563eb', color: '#fff', textAlign: 'center', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold' }}>
+          🚚 Xử lý Đơn hàng
+        </Link>
       </div>
 
       <div className="admin-content">
@@ -71,10 +74,26 @@ export default function Admin() {
                 <p>Doanh thu (Hoàn thành)</p>
                 <h3>{dinhDangTien(data.doanh_thu)}</h3>
               </div>
-              <div className="card-don-hang">
-                <p>Đơn hàng chờ xử lý</p>
-                <h3>{data.don_moi}</h3>
-              </div>
+
+              <Link 
+                to="/quan-ly-don-hang" 
+                style={{ 
+                  textDecoration: 'none', 
+                  display: 'block',
+                  background: '#fff',
+                  padding: '20px',
+                  borderRadius: '12px',
+                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
+                  borderLeft: '5px solid #2563eb',
+                  transition: '0.2s'
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 5px 15px rgba(37, 99, 235, 0.15)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)'; }}
+              >
+                <p style={{ color: '#64748b', fontSize: '14px', fontWeight: '600', marginBottom: '10px' }}>Đơn hàng chờ xử lý</p>
+                <h3 style={{ fontSize: '26px', fontWeight: '800', color: '#0f172a', margin: 0 }}>{data.don_moi}</h3>
+              </Link>
+
               <div className="card-canh-bao">
                 <p>Sản phẩm sắp hết (≤5)</p>
                 <h3>{data.sap_het_hang}</h3>
@@ -214,8 +233,8 @@ export default function Admin() {
 
               {modal.type === 'them' && (
                 <>
-                  <label style={{ fontWeight: '600', fontSize: '14px' }}>Link ảnh (URL):</label>
-                  <input name="hinh_anh" placeholder="https://..." required style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px' }} />
+                  <label style={{ fontWeight: '600', fontSize: '14px' }}>Link ảnh (VD: /ip16.jpg):</label>
+                  <input name="hinh_anh" placeholder="/ten-anh.jpg" required style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px' }} />
                   
                   <label style={{ fontWeight: '600', fontSize: '14px' }}>Hãng:</label>
                   <input name="thuong_hieu" placeholder="Apple, Samsung..." required style={{ padding: '10px', border: '1px solid #ddd', borderRadius: '6px' }} />
