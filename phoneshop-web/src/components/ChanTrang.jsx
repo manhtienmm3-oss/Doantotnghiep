@@ -13,13 +13,7 @@ export default function ChanTrang() {
             <li>
               <span className="bieu-tuong-gim">📍</span>
               <div>
-                <b>CN1:</b> 552 Lạc Long Quân, P5, Q11
-              </div>
-            </li>
-            <li>
-              <span className="bieu-tuong-gim">📍</span>
-              <div>
-                <b>CN2:</b> 246/52 Đường Quảng Hàm, P4, Gò Vấp
+                <b>CN:</b> 246/52 Đường Quảng Hàm, P4, Gò Vấp
               </div>
             </li>
             <li>
