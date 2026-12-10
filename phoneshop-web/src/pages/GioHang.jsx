@@ -1,18 +1,37 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import { API, dinhDangTien } from '../api';
 import { dungGioHang } from '../context/GioHangContext';
+import { dungNguoiDung } from '../context/NguoiDungContext';
 import './GioHang.css';
 
 export default function GioHang() {
   const { gioHang, xoaKhoiGio, capNhatSoLuong, tongTien, xoaTatCa } = dungGioHang();
+  const { nguoiDung } = dungNguoiDung();
+  const navigate = useNavigate();
+
   const [thongTin, datThongTin] = useState({ 
-    ho_ten: '', so_dien_thoai: '', email: '', dia_chi: '', ghi_chu: '', phuong_thuc_tt: 'COD' 
+    ho_ten: nguoiDung?.ho_ten || '', 
+    so_dien_thoai: nguoiDung?.so_dien_thoai || '', 
+    email: nguoiDung?.email || '', 
+    dia_chi: '', 
+    ghi_chu: '', 
+    phuong_thuc_tt: 'COD' 
   });
   
   const [thongBao, datThongBao] = useState('');
-  const [donHangThanhCong, datDonHangThanhCong] = useState(null); 
+  const [donHangThanhCong, datDonHangThanhCong] = useState(null);
+
+  // Chặn nếu chưa đăng nhập
+  useEffect(() => {
+    if (!nguoiDung) {
+      alert('Vui lòng đăng nhập để xem giỏ hàng!');
+      navigate('/dang-nhap');
+    }
+  }, [nguoiDung, navigate]);
+
+  if (!nguoiDung) return null;
 
   const datHang = async (e) => {
     e.preventDefault();
@@ -41,7 +60,6 @@ export default function GioHang() {
       });
       
       xoaTatCa();
-      datThongTin({ ho_ten: '', so_dien_thoai: '', email: '', dia_chi: '', ghi_chu: '', phuong_thuc_tt: 'COD' }); // Reset form
     } catch (loi) {
       datThongBao('❌ Lỗi đặt hàng! Vui lòng thử lại.');
     }
@@ -81,15 +99,14 @@ export default function GioHang() {
             <form onSubmit={datHang}>
               <input required placeholder="Họ và tên" value={thongTin.ho_ten} onChange={e => datThongTin({...thongTin, ho_ten: e.target.value})} />
               <input required placeholder="Số điện thoại" value={thongTin.so_dien_thoai} onChange={e => datThongTin({...thongTin, so_dien_thoai: e.target.value})} />
-              <input placeholder="Email (không bắt buộc)" value={thongTin.email} onChange={e => datThongTin({...thongTin, email: e.target.value})} />
+              <input placeholder="Email" value={thongTin.email} onChange={e => datThongTin({...thongTin, email: e.target.value})} />
               <textarea required placeholder="Địa chỉ giao hàng" value={thongTin.dia_chi} onChange={e => datThongTin({...thongTin, dia_chi: e.target.value})} />
               
               <h3>Phương thức thanh toán</h3>
               <div className="phuong-thuc-tt">
-                <label>
-                  <input type="radio" name="tt" value="COD" checked={thongTin.phuong_thuc_tt === 'COD'} onChange={e => datThongTin({...thongTin, phuong_thuc_tt: e.target.value})} />
-                  Thanh toán khi nhận hàng (COD)
-                </label>
+                <label><input type="radio" name="tt" value="COD" checked={thongTin.phuong_thuc_tt === 'COD'} onChange={e => datThongTin({...thongTin, phuong_thuc_tt: e.target.value})} /> Thanh toán khi nhận hàng (COD)</label>
+                <label><input type="radio" name="tt" value="BANK" checked={thongTin.phuong_thuc_tt === 'BANK'} onChange={e => datThongTin({...thongTin, phuong_thuc_tt: e.target.value})} /> Chuyển khoản Ngân hàng (Quét QR)</label>
+                <label><input type="radio" name="tt" value="MOMO" checked={thongTin.phuong_thuc_tt === 'MOMO'} onChange={e => datThongTin({...thongTin, phuong_thuc_tt: e.target.value})} /> Ví điện tử MoMo (Quét QR)</label>
               </div>
 
               <div className="tong-tien-box">
@@ -108,29 +125,23 @@ export default function GioHang() {
         <div className="modal-overlay">
           <div className="modal-content">
             <h2>🎉 Đặt hàng thành công!</h2>
-            <p>Mã đơn hàng của bạn: <b>#{donHangThanhCong.ma_don}</b></p>
+            <p>Mã đơn hàng: <b>#{donHangThanhCong.ma_don}</b></p>
             <p>Tổng thanh toán: <b style={{ color: 'var(--red)' }}>{dinhDangTien(donHangThanhCong.tong_tien)}</b></p>
             
             {donHangThanhCong.phuong_thuc !== 'COD' ? (
               <div className="qr-box">
                 <p>Vui lòng quét mã QR dưới đây để thanh toán:</p>
-
                 <div className="qr-image">
                   <QRCodeSVG 
                     value={donHangThanhCong.phuong_thuc === 'BANK' 
                       ? `Vietcombank|0123456789|VIETPHONE ${donHangThanhCong.ma_don}|${donHangThanhCong.tong_tien}` 
-                      : `2|99|0123456789|VIETPHONE|0|0|${donHangThanhCong.tong_tien}|VIETPHONE ${donHangThanhCong.ma_don}` 
-                    } 
+                      : `2|99|0123456789|VIETPHONE|0|0|${donHangThanhCong.tong_tien}|VIETPHONE ${donHangThanhCong.ma_don}`} 
                     size={200} 
                   />
                 </div>
                 <div className="thong-tin-ck">
                   {donHangThanhCong.phuong_thuc === 'BANK' ? (
-                    <>
-                      <p>Ngân hàng: <b>Vietcombank</b></p>
-                      <p>STK: <b>0123456789</b></p>
-                      <p>Chủ TK: <b>CONG TY VIETPHONE</b></p>
-                    </>
+                    <><p>Ngân hàng: <b>Vietcombank</b></p><p>STK: <b>0123456789</b></p><p>Chủ TK: <b>CONG TY VIETPHONE</b></p></>
                   ) : (
                     <p>SĐT MoMo: <b>0932.675.479</b></p>
                   )}
